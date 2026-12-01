@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: black;
+}
+
+.jogo {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: normal;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.mao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 130px;
+  margin-top: 8px;
+}
+
+.carta,
+.carta-verso {
+  width: 80px;
+  height: 120px;
+  border: 1px solid black;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.carta {
+  background-color: white;
+  padding: 4px;
+  font-weight: bold;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.carta img {
+  width: 100%;
+  margin: auto 0;
+}
+
+.carta .simbolo {
+  font-size: 40px;
+  margin: auto;
+}
+
+.carta-verso {
+  object-fit: cover;
+}
+
+.mensagem {
+  margin: 16px 0;
+  font-weight: bold;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid black;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 16px;
+  background-color: #eeeeee;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
