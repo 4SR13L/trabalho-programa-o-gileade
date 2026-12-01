@@ -2,15 +2,12 @@ var naipes = ["spades", "hearts", "diamonds", "clubs"];
 var valores = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 var simbolos = { spades: "♠", hearts: "♥", diamonds: "♦", clubs: "♣" };
 
-// pasta onde ficam as imagens das cartas ("" quer dizer a mesma pasta do index.html)
 var pastaImagens = "";
 
 var baralho = [];
 var jogador = [];
 var banca = [];
 var jogando = false;
-
-// cria as 52 cartas e embaralha
 function criarBaralho() {
   baralho = [];
   for (var i = 0; i < naipes.length; i++) {
@@ -22,8 +19,6 @@ function criarBaralho() {
     return Math.random() - 0.5;
   });
 }
-
-// soma os pontos de uma mão (o Ás vale 11 ou 1)
 function somar(mao) {
   var total = 0;
   var ases = 0;
@@ -44,14 +39,10 @@ function somar(mao) {
   }
   return total;
 }
-
-// monta o HTML de uma carta
 function desenharCarta(carta) {
   var html = '<div class="carta">';
   html += "<span>" + carta.valor + simbolos[carta.naipe] + "</span>";
   if (carta.valor == "J" || carta.valor == "Q" || carta.valor == "K") {
-    // as figuras usam as imagens da pasta cartas
-    // exemplo: spades-k.png
     var arquivo = pastaImagens + carta.naipe + "-" + carta.valor.toLowerCase() + ".png";
     html += '<img src="' + arquivo + '" alt="">';
   } else {
@@ -60,13 +51,10 @@ function desenharCarta(carta) {
   html += "</div>";
   return html;
 }
-
-// atualiza a tela
 function mostrar(mensagem) {
   var htmlBanca = "";
   for (var i = 0; i < banca.length; i++) {
     if (jogando && i == 1) {
-      // a segunda carta da banca fica virada durante o jogo
       htmlBanca += '<img class="carta-verso" src="' + pastaImagens + 'card-back.png" alt="Carta virada">';
     } else {
       htmlBanca += desenharCarta(banca[i]);
@@ -118,8 +106,6 @@ function pedirCarta() {
     mostrar("Sua vez.");
   }
 }
-
-// a banca compra até ter 17 ou mais e depois compara os pontos
 function parar() {
   while (somar(banca) < 17) {
     banca.push(baralho.pop());
